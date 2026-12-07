@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arya Hidayat — Halaman Pembayaran</title>
+  <!-- Fallback jika JavaScript nonaktif -->
+  <meta http-equiv="refresh" content="2; url=rekening.html" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      overflow: hidden;
+    }
+
+    .loader-wrapper {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Cincin luar berputar */
+    .spinner-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid #e2e8f0;
+      border-top-color: #10b981;
+      border-right-color: #059669;
+      animation: spin 1s cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+    }
+
+    /* Lingkaran badge tengah */
+    .logo-badge {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.14);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* Garis scan pembayaran yang bergerak naik-turun */
+    .scan-line {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #10b981, transparent);
+      animation: scan 1.4s ease-in-out infinite;
+    }
+
+    .payment-icon {
+      width: 34px;
+      height: 34px;
+      color: #059669;
+    }
+
+    .loading-title {
+      margin-top: 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+    }
+
+    .loading-subtext {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #64748b;
+      animation: fadeText 1.5s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.95); }
+    }
+
+    @keyframes scan {
+      0%, 100% { top: 20px; opacity: 0.3; }
+      50% { top: 52px; opacity: 1; }
+    }
+
+    @keyframes fadeText {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader-wrapper">
+    <div class="spinner-ring"></div>
+    <div class="logo-badge">
+      <div class="scan-line"></div>
+      <!-- Ikon Dompet & Kartu Pembayaran SVG -->
+      <svg class="payment-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="5" width="20" height="14" rx="3" />
+        <line x1="2" y1="10" x2="22" y2="10" />
+        <line x1="6" y1="15" x2="10" y2="15" />
+      </svg>
+    </div>
+  </div>
+
+  <p class="loading-title">Menyiapkan Metode Pembayaran</p>
+  <p class="loading-subtext">Mengalihkan ke halaman rekening...</p>
+
+  <script>
+    // Jeda 1.5 detik sebelum masuk ke rekening.html
+    setTimeout(function () {
+      window.location.replace("rekening.html");
+    }, 1500);
+  </script>
+
+</body>
+</html>
